@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Async Weather Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="glow-orb top"></div>
+  <div class="glow-orb bot"></div>
+ 
+  <div class="container">
+ 
+    <!-- ── HEADER ── -->
+    <header>
+      <div class="badge">Lab Assignment 2 · Web Dev II</div>
+      <h1>Async Weather Tracker</h1>
+      <p class="subtitle">// fetch · async/await · promises · localStorage · event loop</p>
+    </header>
+ 
+    <!-- ── SEARCH ── -->
+    <div class="search-card">
+      <div class="search-row">
+        <input type="text" id="cityInput" placeholder="Enter city name (e.g. London, Tokyo...)" autocomplete="off"/>
+        <button id="searchBtn" onclick="handleSearch()">Search</button>
+      </div>
+      <!-- Status / error strip -->
+      <div class="status-strip" id="statusStrip">
+        <div class="spinner" id="spinner"></div>
+        <span id="statusMsg"></span>
+      </div>
+    </div>
+ 
+    <!-- ── WEATHER RESULT ── -->
+    <div class="weather-card" id="weatherCard">
+      <div class="weather-top">
+        <div>
+          <div class="city-name" id="wCity">—</div>
+          <div class="condition-badge" id="wCondition">—</div>
+        </div>
+        <div class="weather-icon-wrap" id="wIcon">🌤️</div>
+      </div>
+      <div class="weather-grid">
+        <div class="stat-box">
+          <div class="stat-label">Temperature</div>
+          <div class="stat-value big" id="wTemp">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Feels Like</div>
+          <div class="stat-value" id="wFeels">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="wHumidity">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Wind Speed</div>
+          <div class="stat-value" id="wWind">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Visibility</div>
+          <div class="stat-value" id="wVis">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pressure</div>
+          <div class="stat-value" id="wPressure">—</div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- ── SEARCH HISTORY (localStorage) ── -->
+    <div class="history-card">
+      <div class="section-label">▸ Recent Searches (localStorage)</div>
+      <div class="history-pills" id="historyPills">
+        <span class="history-empty">No searches yet.</span>
+      </div>
+    </div>
+ 
+    <!-- ── EVENT LOOP CONSOLE PANEL ── -->
+    <div class="console-card">
+      <div class="console-header">
+        <div class="console-dots">
+          <div class="dot r"></div>
+          <div class="dot y"></div>
+          <div class="dot g"></div>
+        </div>
+        <span class="section-label" style="margin:0">console.log — Event Loop Observer</span>
+        <button onclick="clearLogs()" style="background:var(--surface2);color:var(--muted);font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:4px">clear</button>
+      </div>
+      <div class="console-logs" id="consoleLogs">
+        <div class="log-line"><span class="ts">[init]</span><span class="msg sync-msg">▶ Script loaded — synchronous execution begins</span></div>
+        <div class="log-line"><span class="ts">[init]</span><span class="msg sync-msg">▶ DOM ready, event listeners attached</span></div>
+        <div class="log-line"><span class="ts">[init]</span><span class="msg">▶ localStorage history loaded</span></div>
+      </div>
+    </div>
+ 
+  </div><!-- /.container -->
+ 
+  <script src="script.js"></script>
+</body>
+</html>

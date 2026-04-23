@@ -1,0 +1,349 @@
+body {
+    background-color: #e0f7fa;  /* light blue looks cool */
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0px;
+    padding: 0px;
+}
+ 
+/* glow orb - idk what this does but removing it breaks stuff */
+.glow-orb {
+    display: none;
+}
+ 
+.container {
+    width: 600px;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+ 
+/* header styling */
+header {
+    background-color: #1565c0;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+ 
+.badge {
+    background-color: yellow;
+    color: black;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+ 
+h1 {
+    font-size: 32px;
+    color: white;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px black;  /* shadow looks professional */
+}
+ 
+.subtitle {
+    color: #bbdefb;
+    font-size: 13px;
+}
+ 
+/* search box */
+.search-card {
+    background-color: white;
+    border: 2px solid #1565c0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+ 
+.search-row {
+    display: flex;
+    gap: 10px;
+}
+ 
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border: 2px solid #90caf9;
+    border-radius: 5px;
+    outline: none;
+}
+ 
+input[type="text"]:focus {
+    border-color: #1565c0;
+    background-color: #e3f2fd;
+}
+ 
+/* button styling - copied from stackoverflow */
+button {
+    background-color: #1565c0;
+    color: white;
+    padding: 10px 20px;
+    font-size: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+ 
+button:hover {
+    background-color: #0d47a1;
+}
+ 
+button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}
+ 
+/* error and loading messages */
+.status-strip {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    display: none;
+    text-align: left;
+}
+ 
+.status-strip.error {
+    display: block;
+    background-color: #ffebee;
+    border: 1px solid red;
+    color: red;
+}
+ 
+.status-strip.loading {
+    display: block;
+    background-color: #e3f2fd;
+    border: 1px solid #1565c0;
+    color: #1565c0;
+}
+ 
+.spinner {
+    width: 14px;
+    height: 14px;
+    border: 3px solid #90caf9;
+    border-top: 3px solid #1565c0;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+ 
+/* weather result card */
+.weather-card {
+    background-color: white;
+    border: 2px solid #1565c0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: none;  /* hidden by default */
+}
+ 
+.weather-card.visible {
+    display: block;
+}
+ 
+.weather-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+ 
+.city-name {
+    font-size: 26px;
+    font-weight: bold;
+    color: #1565c0;
+}
+ 
+.country-tag {
+    font-size: 12px;
+    background-color: #e3f2fd;
+    border: 1px solid #90caf9;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #555;
+    margin-left: 6px;
+}
+ 
+.weather-icon-wrap {
+    font-size: 50px;  /* big icon looks nice */
+}
+ 
+.condition-badge {
+    background-color: #e3f2fd;
+    border: 1px solid #90caf9;
+    color: #1565c0;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    display: inline-block;
+    margin-top: 5px;
+}
+ 
+/* weather stats grid */
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* 3 columns */
+    gap: 12px;
+    margin-top: 15px;
+}
+ 
+.stat-box {
+    background-color: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+}
+ 
+.stat-label {
+    font-size: 12px;
+    color: #555555;
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+ 
+.stat-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1565c0;
+}
+ 
+.stat-value.big {
+    font-size: 30px;  /* temperature should be bigger */
+    color: #e53935;   /* red for temperature looks cool */
+}
+ 
+/* recent searches */
+.history-card {
+    background-color: white;
+    border: 2px solid #1565c0;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+ 
+.section-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+ 
+.history-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+ 
+.history-pill {
+    background-color: #e3f2fd;
+    border: 1px solid #90caf9;
+    color: #1565c0;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+}
+ 
+.history-pill:hover {
+    background-color: #1565c0;
+    color: white;
+}
+ 
+.history-empty {
+    color: #999;
+    font-size: 13px;
+}
+ 
+/* console log box at bottom */
+.console-card {
+    background-color: #212121; /* dark like actual console */
+    border: 2px solid #555;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: left;
+}
+ 
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+ 
+/* mac style dots - saw this on youtube */
+.console-dots {
+    display: flex;
+    gap: 6px;
+}
+ 
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+ 
+.dot.r { background-color: #ff5f57; }
+.dot.y { background-color: #febc2e; }
+.dot.g { background-color: #28c840; }
+ 
+.console-logs {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    max-height: 200px;
+    overflow-y: scroll;
+    color: #ccc;
+}
+ 
+.log-line {
+    display: flex;
+    gap: 10px;
+}
+ 
+.log-line .ts {
+    color: #777;
+}
+ 
+.log-line .msg {
+    color: #a5d6a7; /* green like terminal */
+}
+ 
+.log-line .msg.async-msg { color: #81d4fa; }  /* blue for async */
+.log-line .msg.err-msg   { color: #ef9a9a; }  /* red for errors */
+.log-line .msg.sync-msg  { color: #fff59d; }  /* yellow for sync */
+ 
+/* animations */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+ 
+/* for mobile - phone screen is small */
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+ 
+    .weather-grid {
+        grid-template-columns: repeat(2, 1fr);  /* 2 columns on mobile */
+    }
+ 
+    .search-row {
+        flex-direction: column;
+    }
+ 
+    h1 {
+        font-size: 24px;
+    }
+}
+ 
